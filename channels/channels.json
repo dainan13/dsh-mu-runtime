@@ -10,11 +10,11 @@
     "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.2-rc.5-plain-391d83/dsh-0.2.2-rc.5-plain-391d83.squashfs"
   },
   "alpha": {
-    "id": "0.2.2-alpha.3-plain-979c89",
-    "dsh": "0.2.2-alpha.3",
+    "id": "0.2.3-alpha.3-plain-d05f22",
+    "dsh": "0.2.3-alpha.3",
     "rev": 0,
     "variant": "plain",
-    "sha256": "979c89163872b5645b2bf237b9f9ffe6953e9d70b8ba35787b9ae80563a2c5d9",
-    "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.2-alpha.3/dsh-0.2.2-alpha.3.squashfs"
+    "sha256": "d05f22fc449cf32713d13fb7f39092d645ffc2e5115e98409471887afb03774b",
+    "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.3-alpha.3-plain-d05f22/dsh-0.2.3-alpha.3-plain-d05f22.squashfs"
   }
 }
