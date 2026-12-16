@@ -2,12 +2,12 @@
   "schema": 2,
   "note": "由 runtime-release workflow 维护；dsh-muctl runtime install（不带版本）读这里的 default",
   "default": {
-    "id": "0.2.2-rc.5-plain-391d83",
-    "dsh": "0.2.2-rc.5",
+    "id": "0.3.0-rc.2-plain-363b99",
+    "dsh": "0.3.0-rc.2",
     "rev": 0,
     "variant": "plain",
-    "sha256": "391d838416d8affd77007a6c1d500dc168e7641bb7c50ce878eaf60ae017a521",
-    "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.2-rc.5-plain-391d83/dsh-0.2.2-rc.5-plain-391d83.squashfs"
+    "sha256": "363b99223b39d6852850af60d365755acb88a31371deeeb3bba25e11c3c2f973",
+    "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.3.0-rc.2-plain-363b99/dsh-0.3.0-rc.2-plain-363b99.squashfs"
   },
   "alpha": {
     "id": "0.2.3-alpha.3-plain-d05f22",
