@@ -25,13 +25,27 @@ PKGVER="$(printf '%s' "$VER" | sed -e 's/\([0-9]\)-rc\.\([0-9]\)/\1_rc\2/' -e 's
 ARCH="${ARCH:-x86_64}"
 NODE_IMAGE="${NODE_IMAGE:-node:24-alpine}"
 TARGET_IMAGE="${TARGET_IMAGE:-alpine:3.24}"
+# koffi 3.1.1 的 Linux 预编译加载器在 musl 上先 require glibc 版，某些路径会直接
+# abort（C++ std::system_error）；koffi >=3.3 自带 libc 检测（musl 直接用 musl 版）。
+# DSH 各包把 koffi 固定成 3.1.1，构建时统一用 npm overrides 覆盖。
+KOFFI_VERSION="${KOFFI_VERSION:-3.5.0}"
 
 recipe() {   # 在目标环境里执行：$1=dsh version, $2=工作目录
 	VER="$1"; WORK="$2"
 	set -eu
 	mkdir -p "$WORK"; cd "$WORK"
-	npm init -y >/dev/null 2>&1
-	echo "== npm install @deepseek-ai/dsh@$VER (linux-musl-x64, no optional, no scripts) =="
+	# 根 package.json 的 overrides 把 DSH 各包对 koffi 的精确 pin（3.1.1）统一升到
+	# $KOFFI_VERSION；没有这个文件时 npm install 会装 DSH 声明的 3.1.1。
+	cat > package.json <<EOF
+{
+  "name": "dsh-mu-runtime-build",
+  "private": true,
+  "overrides": {
+    "koffi": "$KOFFI_VERSION"
+  }
+}
+EOF
+	echo "== npm install @deepseek-ai/dsh@$VER (linux-musl-x64, no dev, no scripts, koffi $KOFFI_VERSION) =="
 	# --include=optional（默认）是必须的：node-addon-require-builtin 的原生库在
 	# **平台可选依赖**里（...-linux-x64-musl）；--cpu/--os/--libc 让 npm 只装匹配那一个 ✓
 	npm install --no-audit --no-fund --omit=dev \
@@ -61,6 +75,19 @@ recipe() {   # 在目标环境里执行：$1=dsh version, $2=工作目录
 	cp "$PTY_SRC" node_modules/node-pty/build/Release/pty.node
 	echo "   copied $(wc -c < node_modules/node-pty/build/Release/pty.node) bytes"
 
+	echo "== koffi =="
+	KOFFIV="$(node -p "require('./node_modules/koffi/package.json').version")"
+	echo "   koffi $KOFFIV"
+	case "$KOFFIV" in
+		2.*|3.0.*|3.1.*|3.2.*)
+			echo "   !! koffi $KOFFIV still tries glibc first on musl; set KOFFI_VERSION>=3.3" >&2
+			exit 1
+			;;
+	esac
+	# 3.3+ 在 musl 上应直接加载 musl_x64/koffi.node（不再先试 glibc 版）
+	node -e "const k=require('./node_modules/koffi'); console.log('   koffi loads OK', k.version)" \
+		|| { echo "   !! koffi failed to load" >&2; exit 1; }
+
 	echo "== smoke test =="
 	node -e "require('$WORK/node_modules/node-pty')" && echo "   node-pty loads OK"
 	node node_modules/@deepseek-ai/dsh/lib/bin.js --version 2>&1 | tail -1
@@ -79,6 +106,7 @@ recipe() {   # 在目标环境里执行：$1=dsh version, $2=工作目录
   "source": "ci",
   "provides": [],
   "dsh": "$DSHV",
+  "koffi": "$KOFFIV",
   "node_pty": "$PTYV",
   "node_build": "$(node -v)",
   "arch": "$(uname -m)",
@@ -99,6 +127,7 @@ if [ "$MODE" = container ]; then
 	docker run --rm \
 		-v "$HERE:/src" -v "$HERE/dist:/out/dist" \
 		-e VER="$VER" -e REV="$REV" -e VARIANT="${VARIANT:-}" -e ARCH="$ARCH" \
+		-e KOFFI_VERSION="$KOFFI_VERSION" \
 		"$NODE_IMAGE" sh -eu -c '
 			apk add --no-cache python3 squashfs-tools bash >/dev/null
 			mkdir -p /out

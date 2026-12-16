@@ -19,7 +19,7 @@ DSH 运行时的**纯净预装包**：一个 squashfs 镜像，里面是 node + 
 
 ```
 dsh-<id>.squashfs        运行时镜像（zstd squashfs，~95–100 MB）
-dsh-<id>.manifest.json   构建元数据（dsh 版本、node-pty 版本、arch/libc、pty sha256）
+dsh-<id>.manifest.json   构建元数据（dsh 版本、koffi 版本、node-pty 版本、arch/libc、pty sha256）
 SHA256SUMS               校验和（平台下载后用它对镜像校验）
 ```
 
@@ -52,6 +52,26 @@ sh build.sh 0.2.2-rc.1 1 vscode # 变体 + rev 1
 ```
 
 CI 里 `variant` 留空视为 `plain`；`rev=0` 时 id 不带 `-r0`。
+
+### koffi 版本（musl 兼容）
+
+DSH 各包把 `koffi` 精确 pin 在 `3.1.1`。它的 Linux 预编译加载器总是先 require
+glibc 版 `@koromix/koffi-linux-x64/linux_x64/koffi.node`，失败才回退 `musl_x64`；
+在 musl（Alpine）上这个 glibc 预编译模块可能在 Node 加载时直接 abort
+（`std::terminate` / `std::system_error`，常见于工具执行/起子进程首次加载 koffi），
+JS 的 `try/catch` 回退根本轮不到。`koffi >= 3.3` 已自带 libc 检测，musl 上直接用
+`musl_x64/koffi.node`。
+
+构建时根 `package.json` 用 npm `overrides` 把它统一升到 `KOFFI_VERSION`（默认
+`3.5.0`，可用环境变量覆盖）；`MANIFEST.json` 会记录实际安装的 `koffi` 版本，
+构建末尾也会 assert 版本 ≥ 3.3 并加载一次 koffi：
+
+```sh
+KOFFI_VERSION=3.5.0 sh build.sh 0.3.0-rc.1 0
+```
+
+平台侧（dsh-mu 1.9.369）另有一个 `process.dlopen` 垫片兜底旧镜像；新镜像自带
+koffi ≥ 3.3 后就不再依赖那个垫片。
 
 ## 工具
 
