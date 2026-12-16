@@ -2,6 +2,56 @@
   "schema": 1,
   "runtimes": [
     {
+      "id": "0.3.0-rc.1-plain-0e8779",
+      "dsh": "0.3.0-rc.1",
+      "variant": "plain",
+      "rev": 0,
+      "sha256": "0e8779a621dc8b60ccdb0ec91783b876bb67875272825af171a5d1f35665f675",
+      "size": 71376896,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.3.0-rc.1-plain-0e8779/dsh-0.3.0-rc.1-plain-0e8779.squashfs",
+      "built_at": "2026-12-14T06:00:53Z"
+    },
+    {
+      "id": "0.2.3-alpha.4-plain-r1-fa34c5",
+      "dsh": "0.2.3-alpha.4",
+      "variant": "plain",
+      "rev": 1,
+      "sha256": "fa34c53f5d2954ea4b6f15ea688c91526b1b8c0c9a7559506addd089d10fe705",
+      "size": 69431296,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.3-alpha.4-plain-r1-fa34c5/dsh-0.2.3-alpha.4-plain-r1-fa34c5.squashfs",
+      "built_at": "2026-12-09T01:55:15Z"
+    },
+    {
+      "id": "0.2.3-alpha.3-plain-d05f22",
+      "dsh": "0.2.3-alpha.3",
+      "variant": "plain",
+      "rev": 0,
+      "sha256": "d05f22fc449cf32713d13fb7f39092d645ffc2e5115e98409471887afb03774b",
+      "size": 66994176,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.3-alpha.3-plain-d05f22/dsh-0.2.3-alpha.3-plain-d05f22.squashfs",
+      "built_at": "2026-12-08T17:58:15Z"
+    },
+    {
+      "id": "0.2.2-rc.5-plain-391d83",
+      "dsh": "0.2.2-rc.5",
+      "variant": "plain",
+      "rev": 0,
+      "sha256": "391d838416d8affd77007a6c1d500dc168e7641bb7c50ce878eaf60ae017a521",
+      "size": 106876928,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.2-rc.5-plain-391d83/dsh-0.2.2-rc.5-plain-391d83.squashfs",
+      "built_at": "2026-11-26T16:43:01Z"
+    },
+    {
+      "id": "0.2.2-rc.4-plain-607de6",
+      "dsh": "0.2.2-rc.4",
+      "variant": "plain",
+      "rev": 0,
+      "sha256": "607de6dc78ca15f778d542b4e5ec7874b1c6262392010ec897f5b084da3a6ca1",
+      "size": 106868736,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.2.2-rc.4-plain-607de6/dsh-0.2.2-rc.4-plain-607de6.squashfs",
+      "built_at": "2026-11-26T16:37:57Z"
+    },
+    {
       "id": "0.2.2-rc.3-plain-0aa439",
       "dsh": "0.2.2-rc.3",
       "variant": "plain",
