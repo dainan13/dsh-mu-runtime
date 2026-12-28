@@ -2,6 +2,16 @@
   "schema": 1,
   "runtimes": [
     {
+      "id": "0.4.0-rc.1-plain-93ef5b",
+      "dsh": "0.4.0-rc.1",
+      "variant": "plain",
+      "rev": 0,
+      "sha256": "93ef5b552a028a37c69e39c0976a745d6be2e75589409f6ead19af75abf7f2d5",
+      "size": 72179712,
+      "url": "https://github.com/dainan13/dsh-mu-runtime/releases/download/runtime-0.4.0-rc.1-plain-93ef5b/dsh-0.4.0-rc.1-plain-93ef5b.squashfs",
+      "built_at": "2026-12-28T04:33:56Z"
+    },
+    {
       "id": "0.3.0-rc.5-plain-95f29f",
       "dsh": "0.3.0-rc.5",
       "variant": "plain",
